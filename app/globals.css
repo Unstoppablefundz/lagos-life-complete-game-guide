@@ -192,3 +192,15 @@
     transition: none;
   }
 }
+
+/*
+ * Voiceflow chat widget (third-party, mounted in app/layout.tsx).
+ * The launcher sits in the bottom-right corner so it never overlaps the sticky
+ * header or its mobile menu. While the mobile menu is open the widget is hidden
+ * so it cannot cover a menu item or the search button inside the panel.
+ */
+body.nav-open #voiceflow-chat {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

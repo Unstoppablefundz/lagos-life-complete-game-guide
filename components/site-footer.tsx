@@ -42,7 +42,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-border/80">
-        <div className="wrap flex flex-col gap-3 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="wrap flex flex-col gap-3 pt-6 pb-24 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} Lagos Life – The Complete Game Guide. Game names, places and systems belong to
             their respective owners.

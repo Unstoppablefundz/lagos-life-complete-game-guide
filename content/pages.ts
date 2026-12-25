@@ -260,6 +260,14 @@ export const infoPages: Record<string, InfoPage> = {
         ],
       },
       {
+        heading: 'Chat assistant (Voiceflow)',
+        paragraphs: [
+          'Our optional chat assistant is powered by Voiceflow, a third-party conversational AI platform. The widget loads on every page from Voiceflow’s CDN and calls Voiceflow’s runtime to fetch the assistant’s configuration.',
+          'If you open the chat and send a message, the message content and basic technical information needed to deliver the service (such as your browser type and a chat session identifier) are processed by Voiceflow and by the assistant configured for this site so it can reply. We do not use chats for advertising, and we do not link them to an account because this site has no accounts.',
+          'Please do not type passwords, account numbers, payment details or other sensitive personal information into the chat. For private account issues, contact the official game support team instead.',
+        ],
+      },
+      {
         heading: 'Server logs',
         paragraphs: [
           'Our hosting provider keeps standard request logs (such as IP address, user agent, requested URL and timestamp) for security and reliability. These are processed by the host under its own terms and are not used by us to identify individual readers.',

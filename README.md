@@ -30,7 +30,16 @@ The production build generates **171 routes** and the sitemap lists **164 URLs**
 - **SEO infrastructure**: unique titles and descriptions, canonical URLs, Open Graph and Twitter cards, `sitemap.xml`, `robots.txt`, Article / FAQPage / BreadcrumbList / WebSite JSON-LD.
 - **Accessibility**: semantic landmarks, skip link, labelled controls, visible focus states, native `<details>` accordions and reduced-motion support.
 - **Performance**: static generation wherever possible, WebP artwork (about 1 MB total), `next/font` self-hosting and no unnecessary client JavaScript.
-- **Security headers** in `next.config.mjs`: `nosniff`, strict referrer policy, HSTS, permissions policy and a report-only CSP starter.
+- **Security headers** in `next.config.mjs`: `nosniff`, strict referrer policy, HSTS, permissions policy and a report-only CSP starter that allows the Voiceflow widget origins.
+
+### Chat assistant (Voiceflow)
+
+The "Lagos Life Ai" chat assistant is a Voiceflow agent embedded globally from `components/voiceflow-chat.tsx`, mounted once in `app/layout.tsx` with `next/script` (project ID `6b2ed25617f842c1174c0773`).
+
+- The loader is guarded, so the widget never initializes twice, including across client-side navigation.
+- On phones and tablets the launcher uses Voiceflow's compact icon mode; on wider screens it keeps the configured label pill.
+- The widget is hidden while the mobile navigation panel is open, and the footer reserves bottom space so the launcher never covers footer text or links.
+- The report-only CSP in `next.config.mjs` lists the Voiceflow origins used by the widget and its voice runtime.
 
 ---
 
@@ -160,7 +169,7 @@ All images in `public/images/` are original AI-generated illustrative artwork, n
 
 The repository is ready for [Vercel](https://vercel.com): import the repo, keep the default build command (`pnpm build`) and output settings, and set `NEXT_PUBLIC_SITE_URL` to the production origin.
 
-The app expects no database or external API keys. Search runs against a local in-memory index. Vercel Analytics is loaded automatically in production.
+The app expects no database or external API keys. Search runs against a local in-memory index. The chat assistant loads the Voiceflow widget from Voiceflow's CDN, and Vercel Analytics is loaded automatically in production.
 
 ---
 
